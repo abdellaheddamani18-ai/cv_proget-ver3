@@ -1,0 +1,533 @@
+/* ================================
+   style.css — CV Lucas Moreau
+   Projet Web 2 — L2 Informatique
+   ================================ */
+
+/* --- Variables globales --- */
+:root {
+  --bg: #f5f2eb;
+  --bg-section: #ffffff;
+  --text: #1a1a1a;
+  --text-muted: #555;
+  --accent: #c0392b;
+  --accent-light: #e8d5d3;
+  --border: #ddd;
+  --mono: 'IBM Plex Mono', monospace;
+  --serif: 'Lora', Georgia, serif;
+  --radius: 6px;
+  --shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+/* --- Reset simple --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--serif);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ================================
+   HEADER
+   ================================ */
+#header {
+  background-color: #1a1a1a;
+  color: #f5f2eb;
+  padding: 50px 20px 40px;
+  border-bottom: 4px solid var(--accent);
+}
+
+.header-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+#header h1 {
+  font-family: var(--mono);
+  font-size: 2.4rem;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+
+.header-subtitle {
+  font-family: var(--serif);
+  font-style: italic;
+  color: #c8c0b0;
+  font-size: 1.05rem;
+  margin-top: 6px;
+}
+
+.header-location {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: #999;
+  margin-top: 4px;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+nav a {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: #f5f2eb;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  padding: 5px 12px;
+  border-radius: 3px;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+nav a:hover {
+  background: var(--accent);
+  text-decoration: none;
+}
+
+/* ================================
+   SECTIONS (style général)
+   ================================ */
+section {
+  padding: 60px 20px;
+}
+
+section:nth-child(even) {
+  background-color: var(--bg-section);
+}
+
+.section-title {
+  font-family: var(--mono);
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--accent);
+  margin-bottom: 36px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--accent-light);
+}
+
+/* ================================
+   ABOUT
+   ================================ */
+.about-grid {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.avatar-placeholder {
+  width: 90px;
+  height: 90px;
+  background: #1a1a1a;
+  color: #f5f2eb;
+  font-family: var(--mono);
+  font-size: 1.4rem;
+  font-weight: 600;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--accent);
+}
+
+.about-text p {
+  margin-bottom: 14px;
+  color: var(--text);
+}
+
+.about-soft {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 16px;
+}
+
+.soft-tag {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  background: #f0ede8;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  padding: 3px 10px;
+  border-radius: 3px;
+}
+
+.about-links {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.about-links a {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  background: var(--accent);
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: var(--radius);
+  transition: opacity 0.2s;
+}
+.about-links a:hover {
+  opacity: 0.85;
+  text-decoration: none;
+}
+
+/* ================================
+   SKILLS
+   ================================ */
+.skills-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.skill-item {
+  display: grid;
+  grid-template-columns: 140px 1fr 45px;
+  align-items: center;
+  gap: 14px;
+}
+
+.skill-name {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+}
+
+.skill-bar {
+  background: #e8e4de;
+  border-radius: 3px;
+  height: 10px;
+  overflow: hidden;
+}
+
+.skill-fill {
+  height: 100%;
+  width: 0%; /* commence à 0, jQuery anime jusqu'à data-level */
+  background: var(--accent);
+  border-radius: 3px;
+  transition: width 0.8s ease;
+}
+
+.skill-percent {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-align: right;
+}
+
+/* ================================
+   FORMATION — ACCORDION (jQuery)
+   ================================ */
+.accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.accordion-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #fff;
+}
+
+.accordion-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  cursor: pointer;
+  background: #fafaf8;
+  user-select: none;
+  transition: background 0.2s;
+}
+
+.accordion-header:hover {
+  background: var(--accent-light);
+}
+
+.acc-year {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--accent);
+  min-width: 95px;
+}
+
+.acc-title {
+  flex: 1;
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.acc-arrow {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  transition: transform 0.2s;
+}
+
+.accordion-header.active .acc-arrow {
+  transform: rotate(180deg);
+}
+
+.accordion-body {
+  display: none;
+  padding: 16px 18px 18px;
+  border-top: 1px solid var(--border);
+}
+
+.accordion-body p {
+  margin-bottom: 8px;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+.accordion-body p:last-child {
+  margin-bottom: 0;
+}
+
+/* ================================
+   PROJETS (React)
+   ================================ */
+
+/* styles utilisés par le composant React */
+.projets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.projet-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  background: #fafaf8;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.projet-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+}
+
+.projet-card h3 {
+  font-family: var(--mono);
+  font-size: 0.95rem;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+.projet-card p {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+.projet-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.projet-tag {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  background: var(--accent-light);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 2px 8px;
+  border-radius: 3px;
+}
+
+.projet-card a {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--accent);
+}
+
+/* filtre react */
+.projets-filtres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.filtre-btn {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  padding: 5px 14px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: var(--text);
+}
+
+.filtre-btn:hover,
+.filtre-btn.actif {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.projet-count {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+/* ================================
+   CONTACT
+   ================================ */
+.contact-wrapper {
+  max-width: 560px;
+}
+
+.contact-intro {
+  font-style: italic;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+#contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.form-group label {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  color: var(--text);
+}
+
+.form-group input,
+.form-group textarea {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  font-family: var(--serif);
+  font-size: 0.92rem;
+  background: #fff;
+  color: var(--text);
+  transition: border-color 0.2s;
+  resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.form-group input.input-error,
+.form-group textarea.input-error {
+  border-color: #e74c3c;
+  background: #fff8f8;
+}
+
+.error-msg {
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  color: #e74c3c;
+  min-height: 16px;
+}
+
+#submit-btn {
+  font-family: var(--mono);
+  font-size: 0.88rem;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  width: fit-content;
+  transition: opacity 0.2s;
+}
+
+#submit-btn:hover {
+  opacity: 0.85;
+}
+
+#form-success {
+  font-family: var(--mono);
+  font-size: 0.88rem;
+  color: #27ae60;
+}
+
+/* ================================
+   FOOTER
+   ================================ */
+footer {
+  background: #1a1a1a;
+  color: #888;
+  text-align: center;
+  padding: 24px 20px;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+}
+
+/* ================================
+   RESPONSIVE
+   ================================ */
+@media (max-width: 600px) {
+  #header h1 {
+    font-size: 1.8rem;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .avatar-placeholder {
+    margin: 0 auto;
+  }
+
+  .skill-item {
+    grid-template-columns: 110px 1fr 38px;
+    gap: 8px;
+  }
+
+  .projets-grid {
+    grid-template-columns: 1fr;
+  }
+}
